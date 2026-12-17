@@ -113,7 +113,7 @@
       "horizonColor: " + col.mix(C.bg, "#ffffff", 0.3), "lighting: distant", "lightPosition: 0.35 1 -0.55",
       "shadow: false", "fog: 0.12", "flatShading: true",
       "ground: hills", "groundYScale: 2.5", "groundTexture: walkernoise",
-      "groundColor: " + col.mix(C.accent, "#000000", 0.18), "groundColor2: " + col.mix(C.accent, "#ffffff", 0.12),
+      "groundColor: " + col.mix(C.ok, "#000000", 0.05), "groundColor2: " + col.mix(C.ok, "#ffffff", 0.35),
       "dressing: trees", "dressingAmount: 40", "dressingColor: " + col.mix(C.accent, "#000000", 0.3),
       "dressingScale: 1.2", "dressingVariance: 1 2 1", "grid: none", "playArea: 6"
     ].join("; ");
