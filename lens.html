@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عدسة القوى الخفية – واقع معزز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&family=Tajawal:wght@400;500;700&display=swap">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+:root{--bg:#F2F6FC;--ink:#1B2430;--blue:#1F5FAF;--red:#E0483E;--green:#187A50;--line:#E3E8EF;--muted:#556070}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.7}
+h1,h2{font-family:"IBM Plex Sans Arabic","Segoe UI",sans-serif;margin:0;line-height:1.35}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.badge{background:var(--blue);color:#fff;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 16px rgba(27,36,48,.08);border-top:5px solid var(--blue);padding:16px;margin:12px 0}
+.card.red{border-top-color:var(--red)}.card.green{border-top-color:var(--green)}
+model-viewer{width:100%;height:62vh;min-height:340px;background:linear-gradient(#FFFFFF,#E8F0FA);border-radius:16px;--poster-color:transparent}
+.ar-btn{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:700 18px Tajawal,sans-serif;box-shadow:0 6px 18px rgba(31,95,175,.35)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btns button{border:0;border-radius:14px;padding:12px 8px;font:700 17px Tajawal,sans-serif;color:#fff;cursor:pointer}
+.b-red{background:var(--red)}.b-dark{background:#A8302A}.b-blue{background:var(--blue)}
+.btns .wide{grid-column:1/-1}
+.overlay{position:absolute;top:10px;right:10px;left:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.overlay button{border:0;border-radius:999px;padding:8px 12px;font:700 15px Tajawal,sans-serif;color:#fff}
+#msg{min-height:2.2em;font-weight:700;color:var(--green);text-align:center;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:#EAF1FB}
+td input{width:100%;border:0;font:inherit;text-align:center;background:#FAFCFF}
+ol{margin:6px 0;padding-right:22px}
+a.go{display:block;text-align:center;background:var(--green);color:#fff;text-decoration:none;border-radius:999px;padding:12px;font-weight:700;margin-top:10px}
+.small{color:var(--muted);font-size:15px}
+.task{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.task b.n{background:var(--blue);color:#fff;border-radius:50%;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center}
+select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:2px 4px;background:#FAFCFF}
+.bank{display:flex;flex-wrap:wrap;gap:6px}.bank span{background:#EAF1FB;border-radius:999px;padding:2px 12px}
+textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><span style="font-size:40px">🔍</span><div><h1>عدسة القوى الخفية</h1><span class="badge">نشاط الهدف • واقع معزز WebAR</span></div></div>
+ <div class="card red"><h2>❓ سؤال الاستقصاء</h2>
+  <p>كيف أعرف إن كانت القوة دفعًا أم سحبًا؟ وماذا تفعل القوة بحركة الجسم؟</p>
+  <p><b>أتوقّع:</b></p><textarea rows="2" aria-label="توقّعي"></textarea></div>
+ <div style="position:relative">
+ <model-viewer id="mv" src="force-lens.glb" alt="طفل وعربة ولاعب وكرة في ملعب، مع أسهم ملوّنة تُظهر القوة"
+   ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" camera-controls touch-action="pan-y"
+   camera-orbit="-30deg 58deg auto" shadow-intensity="1" exposure="1.05" interaction-prompt="none">
+   <button slot="ar-button" class="ar-btn">📱 ضع العدسة على طاولتك</button>
+   <div class="overlay">
+     <button class="b-blue" data-a="pull_cart">١ اسحب العربة</button>
+     <button class="b-red" data-a="push_cart">٢ ادفع العربة</button>
+     <button class="b-red" data-a="kick_side">٣ ادفع الكرة من الجانب</button>
+     <button class="b-blue" data-a="pull_stop">٤ اسحب الكرة للخلف</button>
+   </div>
+ </model-viewer>
+ </div>
+ <div id="msg">اختر مهمة، وراقب لون السهم واتجاهه 👆</div>
+ <div class="card"><h2>👥 أدوار المجموعة</h2>
+  <p>القائد 🧭 • المتحكم بالجهاز 📱 • المسجّل ✍️ • المتحدث 🎤 — تبادلوا الأدوار بعد كل مهمتين.</p>
+  <h2 style="margin-top:8px">👣 المهام</h2>
+  <div class="task"><b class="n">١</b><span>العربة واقفة. اضغط «اسحب العربة». من أين يبدأ السهم؟ وإلى أين يتجه؟</span></div>
+  <div class="task"><b class="n">٢</b><span>اضغط «ادفع العربة». قارن لون السهم واتجاهه بالمهمة الأولى.</span></div>
+  <div class="task"><b class="n">٣</b><span>الكرة تتدحرج. اضغط «ادفع الكرة من الجانب». ماذا حدث لاتجاهها؟</span></div>
+  <div class="task"><b class="n">٤</b><span>الكرة تبتعد عن اللاعب. اضغط «اسحب الكرة للخلف». ماذا حدث لسرعتها؟</span></div>
+ </div>
+ <div class="card green"><h2>📝 ورقة المسجّل</h2>
+  <table><tr><th>المهمة</th><th>لون السهم</th><th>الجسم…</th><th>الحركة…</th></tr>
+  <tr><td>١ اسحب العربة</td><td><select><option></option><option>أحمر</option><option>أزرق</option></select></td><td><select><option></option><option>ابتعد</option><option>اقترب</option></select></td><td><select><option></option><option>بدأت</option><option>تغيّر اتجاهها</option><option>أبطأت وتوقفت</option></select></td></tr><tr><td>٢ ادفع العربة</td><td><select><option></option><option>أحمر</option><option>أزرق</option></select></td><td><select><option></option><option>ابتعد</option><option>اقترب</option></select></td><td><select><option></option><option>بدأت</option><option>تغيّر اتجاهها</option><option>أبطأت وتوقفت</option></select></td></tr><tr><td>٣ ادفع الكرة</td><td><select><option></option><option>أحمر</option><option>أزرق</option></select></td><td><select><option></option><option>ابتعد</option><option>اقترب</option></select></td><td><select><option></option><option>بدأت</option><option>تغيّر اتجاهها</option><option>أبطأت وتوقفت</option></select></td></tr><tr><td>٤ اسحب الكرة</td><td><select><option></option><option>أحمر</option><option>أزرق</option></select></td><td><select><option></option><option>ابتعد</option><option>اقترب</option></select></td><td><select><option></option><option>بدأت</option><option>تغيّر اتجاهها</option><option>أبطأت وتوقفت</option></select></td></tr>
+  </table>
+  <h2 style="margin-top:10px">💡 أستنتج</h2>
+  <div class="bank"><span>يُبعد</span><span>يقرّب</span><span>أحمر</span><span>أزرق</span><span>تبدأ</span><span>تغيّر</span><span>توقف</span></div>
+  <p>الدفع سهمه ____ و____ الجسم عن مصدر القوة. السحب سهمه ____ و____ الجسم نحو مصدر القوة. القوة ____ الحركة أو ____ سرعتها واتجاهها أو ____ الجسم.</p>
+  <a class="go" href="assessment.html?id=goal">✅ افتح تقييم الهدف</a>
+  <p class="small">السهم الأحمر = دفع يُبعد الجسم، والسهم الأزرق = سحب يقرّب الجسم.</p></div>
+</div>
+<script>
+const mv=document.getElementById('mv'),msg=document.getElementById('msg');
+const T={pull_cart:'سحب: السهم الأزرق يتجه نحو الطفل، فاقتربت العربة منه وبدأت تتحرك.',push_cart:'دفع: السهم الأحمر يبدأ من الطفل ويبتعد عنه، فابتعدت العربة.',
+kick_side:'دفع من الجانب: السهم الأحمر غيّر اتجاه الكرة المتدحرجة.',pull_stop:'سحب للخلف: السهم الأزرق نحو اللاعب أبطأ الكرة حتى توقفت.'};
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{
+ const a=b.dataset.a; mv.animationName=a; mv.currentTime=0; mv.play({repetitions:1}); msg.textContent=T[a];
+}));
+</script>
+</body>
+</html>

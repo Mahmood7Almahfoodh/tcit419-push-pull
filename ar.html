@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر القوة الكبرى – واقع معزز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&family=Tajawal:wght@400;500;700&display=swap">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+:root{--bg:#F2F6FC;--ink:#1B2430;--blue:#1F5FAF;--red:#E0483E;--green:#187A50;--line:#E3E8EF;--muted:#556070}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.7}
+h1,h2{font-family:"IBM Plex Sans Arabic","Segoe UI",sans-serif;margin:0;line-height:1.35}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.badge{background:var(--blue);color:#fff;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 16px rgba(27,36,48,.08);border-top:5px solid var(--blue);padding:16px;margin:12px 0}
+.card.red{border-top-color:var(--red)}.card.green{border-top-color:var(--green)}
+model-viewer{width:100%;height:62vh;min-height:340px;background:linear-gradient(#FFFFFF,#E8F0FA);border-radius:16px;--poster-color:transparent}
+.ar-btn{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:700 18px Tajawal,sans-serif;box-shadow:0 6px 18px rgba(31,95,175,.35)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btns button{border:0;border-radius:14px;padding:12px 8px;font:700 17px Tajawal,sans-serif;color:#fff;cursor:pointer}
+.b-red{background:var(--red)}.b-dark{background:#A8302A}.b-blue{background:var(--blue)}
+.btns .wide{grid-column:1/-1}
+.overlay{position:absolute;top:10px;right:10px;left:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.overlay button{border:0;border-radius:999px;padding:8px 12px;font:700 15px Tajawal,sans-serif;color:#fff}
+#msg{min-height:2.2em;font-weight:700;color:var(--green);text-align:center;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:#EAF1FB}
+td input{width:100%;border:0;font:inherit;text-align:center;background:#FAFCFF}
+ol{margin:6px 0;padding-right:22px}
+a.go{display:block;text-align:center;background:var(--green);color:#fff;text-decoration:none;border-radius:999px;padding:12px;font-weight:700;margin-top:10px}
+.small{color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><span style="font-size:40px">🔬</span><div><h1>مختبر القوة الكبرى</h1><span class="badge">المسار الثالث • واقع معزز WebAR</span></div></div>
+ <div class="card red"><h2>🧩 المشكلة</h2>
+  <p>كيف نحرّك الصندوق الثقيل أبعد؟ هل تكفي الدفعة الصغيرة؟ اكتب توقّعك أولًا، ثم جرّب.</p></div>
+ <div style="position:relative">
+ <model-viewer id="mv" src="force-lab.glb" alt="عربة خفيفة وصندوق ثقيل وحبل شدّ في مختبر القوى"
+   ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" camera-controls touch-action="pan-y"
+   camera-orbit="-25deg 60deg auto" min-camera-orbit="auto auto auto" shadow-intensity="1" exposure="1.05" interaction-prompt="none">
+   <button slot="ar-button" class="ar-btn">📱 ضع المختبر على طاولتك</button>
+   <div class="overlay" id="arbar">
+     <button class="b-red" data-a="cart_small">عربة: دفعة صغيرة</button>
+     <button class="b-dark" data-a="cart_big">عربة: دفعة كبيرة</button>
+     <button class="b-red" data-a="crate_small">صندوق: دفعة صغيرة</button>
+     <button class="b-dark" data-a="crate_big">صندوق: دفعة كبيرة</button>
+     <button class="b-blue" data-a="tug">شدّ الحبل</button>
+   </div>
+ </model-viewer>
+ </div>
+ <div id="msg">اضغط زرًّا لتجرّب القوة 👆</div>
+ <div class="card"><h2>👣 خطوات التجربة</h2>
+  <ol>
+   <li>اضغط «ضع المختبر على طاولتك» ووجّه الكاميرا نحو الطاولة (أو جرّب على الشاشة).</li>
+   <li>ادفع العربة دفعة صغيرة ثم دفعة كبيرة. قارن طول السهم الأحمر والمسافة.</li>
+   <li>ادفع الصندوق الثقيل بالدفعتين نفسيهما. ماذا تلاحظ؟</li>
+   <li>اضغط «شدّ الحبل»: أيّ فريق يسحب الحبل نحوه؟ ولماذا؟</li>
+   <li>سجّل ملاحظاتك في الجدول، ثم اكتب الحل وافتح التقييم.</li>
+  </ol></div>
+ <div class="card green"><h2>📝 جدول الملاحظات</h2>
+  <table><tr><th>التجربة</th><th>طول السهم</th><th>المسافة: قصيرة أم طويلة؟</th></tr>
+   <tr><td>عربة + دفعة صغيرة</td><td><input aria-label="طول السهم"></td><td><input aria-label="المسافة"></td></tr>
+   <tr><td>عربة + دفعة كبيرة</td><td><input aria-label="طول السهم"></td><td><input aria-label="المسافة"></td></tr>
+   <tr><td>صندوق + دفعة صغيرة</td><td><input aria-label="طول السهم"></td><td><input aria-label="المسافة"></td></tr>
+   <tr><td>صندوق + دفعة كبيرة</td><td><input aria-label="طول السهم"></td><td><input aria-label="المسافة"></td></tr>
+  </table>
+  <p><b>الحل:</b> لأحرّك الصندوق الثقيل أبعد أحتاج إلى <input style="border:1px solid var(--line);border-radius:8px;width:9em;font:inherit" aria-label="الحل"></p>
+  <a class="go" href="assessment.html?id=path3">✅ افتح تقييم المسار الثالث</a>
+  <p class="small">السهم الأحمر = دفع، والسهم الأزرق = سحب. كلما طال السهم كبرت القوة.</p></div>
+</div>
+<script>
+const mv=document.getElementById('mv'),msg=document.getElementById('msg');
+const T={cart_small:'دفعة صغيرة: سهم قصير، والعربة تحركت مسافة قصيرة.',cart_big:'دفعة كبيرة: سهم طويل، والعربة تحركت مسافة أطول وأسرع!',
+crate_small:'الصندوق ثقيل: الدفعة الصغيرة حرّكته قليلًا جدًا.',crate_big:'الدفعة الكبيرة حرّكت الصندوق الثقيل أبعد. الثقيل يحتاج قوة أكبر.',
+tug:'الفريق الأخضر أقوى: سحب الحبل نحوه، والسهم الأزرق يدل على اتجاه السحب.'};
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{
+ const a=b.dataset.a; mv.animationName=a; mv.currentTime=0; mv.play({repetitions:1}); msg.textContent=T[a];
+}));
+</script>
+</body>
+</html>
