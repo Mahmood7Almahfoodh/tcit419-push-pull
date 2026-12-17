@@ -16,7 +16,8 @@
   function put() {
     var img = document.createElement("img");
     img.className = "art-hero"; img.alt = ""; img.src = "art/" + key + ".jpg"; img.decoding = "async";
-    var t = document.querySelector("#start .hero, #intro .hero, #intro .dialog, .wrap > .top");
+    var t = null, sels = ["#start .hero", "#intro .hero", "#intro .dialog", ".wrap > div.top"];
+    for (var s = 0; s < sels.length && !t; s++) t = document.querySelector(sels[s]);
     if (!t) return;
     if (t.classList.contains("top")) t.parentNode.insertBefore(img, t.nextSibling);
     else t.insertBefore(img, t.firstChild);
